@@ -1,0 +1,38 @@
+[project]
+name = "photo-offload"
+version = "0.1.0"
+description = "Verify a local photo library is safely backed up to SmugMug before freeing up disk space."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alan Russell" }]
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "requests-oauthlib>=2.0",
+]
+
+[project.scripts]
+photo-offload = "photo_offload.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photo_offload"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
