@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Never commit credentials or personal data, even if the data dir is pointed here
+.env
+smugmug_token.json
+smugmug_inventory.json
+local_hash_cache.json
+reports/
